@@ -15,6 +15,7 @@
 |4|18/12/2026 11:45 |R3|integration de la methode dans post devis  |f28cf32 |test verifier dans le formulaire  |aucune|
 |5|18/12/2026 11:52 |R4|ajout de la methode de verication 30j  |f2d86b7 |dans l'integration  |aucune|
 |6|18/12/2026 11:57 |R4|integration dans lien post /devis  |ea872fd |fomulaire avec +30 j et un enfant  ||
+|7|18/12/2026 12:37 |R6|ajout des fonction  dans tarification  |ea872fd |fomulaire avec +30 j et un enfant  ||
 
 
 ## Relectures croisées

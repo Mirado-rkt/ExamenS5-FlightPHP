@@ -25,4 +25,27 @@ final class Tarification
 
         return 100;
     }
+
+    /**
+     * Retourne le coefficient week-end (R6) : 120 % le vendredi et le samedi,
+     * 100 % les autres jours. La date reçue est celle du soir de la nuit.
+     */
+    public function coefficientWeekend(string $nuit): int
+    {
+        $jourSemaine = (int) (new \DateTimeImmutable($nuit))->format('N');
+
+        return ($jourSemaine === 5 || $jourSemaine === 6) ? 120 : 100;
+    }
+
+    /** Calcule le prix d'une nuit en multipliant les coefficients saison et week-end. */
+    public function prixNuit(int $prixBase, string $nuit): int
+    {
+        $coefficientSaison = $this->coefficientSaison($nuit);
+        $coefficientWeekend = $this->coefficientWeekend($nuit);
+
+        return intdiv(
+            $prixBase * $coefficientSaison * $coefficientWeekend + 5000,
+            10000
+        );
+    }
 }
