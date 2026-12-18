@@ -22,8 +22,8 @@
 |11|18/12/2026 13:25|3|completion de la Penalite d'annulation (R13)|28d3cb7|Rakoto : 14 j (0 %, pénalité 0), 7 j (30 %, 136 800), 5 j (70 %, 319 200) ; calcul du service vérifié|aucune|
 |12|18/12/2026 13:38|3|ajout tauxPenalite() et calculerSelonDelai() (R14)|9cfb916|Haute saison : 28 j (0 %), 13 j et 4 j (70 %), 3 j (100 %) ; calculs comparés aux montants du TP|aucune|
 |13|18/12/2026 13:42|3|ajout de POST /annuler/@id (R14)|02c1ca0|Syntaxe vérifiée avec php -l ; aucun essai HTTP ni mise à jour SQLite exécutés|aucune|
-|14|18/12/2026 14:15|3|ajout de POST /reserver (R15)|ea65386||aucune|
-|15|18/12/2026 14:23|3|creation du script concurrence.php|||aucune|
+|14|18/12/2026 14:15|3|ajout de POST /reserver (R15)|ea65386|Syntaxe vérifiée avec php -l ; aucun essai HTTP de réservation exécuté|aucune|
+|15|18/12/2026 14:23|3|creation du script concurrence.php|4c30c5e|Script exécuté : sans verrou, 2 réservations identiques ; avec BEGIN IMMEDIATE, client B refusé et 1 réservation finale|aucune|
 
 
 ## Relectures croisées
