@@ -12,7 +12,7 @@
 | 1 | 18/12/2026 11:51 |R2| prise en compte des fermetures et branchemet de POST /devis | ea5d3fa  | aucun | aucun |
 | 2 | 18/12/2026 12:15  |R5| tarification | 37dc58e  | jeux de donnees | aucun |
 | 3 | 18/12/2026 13:21  |R8| ajout de la logique remise de longue duree | b0a21cd  | test CLI sur Tarification::remiseLongueDuree() | aucun |
-| 4 | 18/12/2026   |R8| affichagedu remise de longue duree | 63205a1  | Tests HTTP POST /devis | aucun |
+| 4 | 18/12/2026 13:26  |R8| affichagedu remise de longue duree | 63205a1  | Tests HTTP POST /devis | aucun |
 
 ## Relectures croisées
 
