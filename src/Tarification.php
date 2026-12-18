@@ -72,4 +72,23 @@ final class Tarification
 
         return $hauteSaison ? 3 : 1;
     }
+
+    /**
+     * Retourne le pourcentage de remise de longue durée (R8) :
+     * - 15 % à partir de 14 nuits
+     * - 10 % à partir de 7 nuits
+     * - 0 % sinon
+     */
+    public function remiseLongueDuree(int $nombreNuits): int
+    {
+        if ($nombreNuits >= 14) {
+            return 15;
+        }
+
+        if ($nombreNuits >= 7) {
+            return 10;
+        }
+
+        return 0;
+    }
 }
