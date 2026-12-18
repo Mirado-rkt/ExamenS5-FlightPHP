@@ -11,6 +11,7 @@
 |0|18/12/2026 10:22 |R1|initialisation des journaux |b53ddaa|aucun |aucune|
 |1|18/12/2026 11:26 |R1|creation de la validation de date |46726c3 | dans l'integration  |aucune|
 |2|18/12/2026 11:28 |R1|integration dans le formulaire |6ac7466 | test dans le formulaire |aucune|
+|3|18/12/2026 11:428 |R3|ajout de methode validation capacite | |  ||
 
 
 ## Relectures croisées

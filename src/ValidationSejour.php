@@ -4,6 +4,21 @@ namespace Bungalows;
 
 final class ValidationSejour
 {
+    /**
+     * Vérifie que le nombre de voyageurs ne dépasse pas la capacité du bungalow.
+     * Retourne une liste vide si la capacité est respectée.
+     */
+    public function validerCapacite(int $adultes, int $enfants, int $capacite): array
+    {
+        $erreurs = [];
+
+        if ($adultes + $enfants > $capacite) {
+            $erreurs[] = "Le nombre de voyageurs dépasse la capacité du bungalow ({$capacite} places).";
+        }
+
+        return $erreurs;
+    }
+
     public function validerDates(
         string $arrivee,
         string $depart,
