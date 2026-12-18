@@ -13,7 +13,7 @@
 |2|13:28| Codex Luna 6 Medium |comprehension du niveau 3 et completition|gardee|aucune|jeu d'essaie|28d3cb7|
 |3|13:48| Codex Luna 6 Medium |completition R14|gardee|aucune|jeu d'essaie|02c1ca0|
 |4|14:24| Codex Luna 6 High |creation du script concurence|gardee|aucune|jeu d'essaie|4c30c5e|
-|5|14:39| Codex Luna 6 Low |correction ortographe dans NOTES.md|gardee|aucune|jeu d'essaie||
+|5|14:39| Codex Luna 6 Low |correction ortographe dans NOTES.md|gardee|aucune|jeu d'essaie|6c33f23|
 
 ## Bilan personnel
 
