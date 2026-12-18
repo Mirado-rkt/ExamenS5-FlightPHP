@@ -8,8 +8,8 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-|---|---|---|---|---|---|---|---|
-|---|---|---|---|---|---|---|---|
+|0| 13:33 |anitgravity|faire le R9 et avec des explicationssiples|modifiee |ajout de la fonction remiseFidelite() | jeux de donnees | 99e351a |
+
 
 ## Bilan personnel
 
