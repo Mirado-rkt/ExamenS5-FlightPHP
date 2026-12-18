@@ -110,18 +110,46 @@ Flight::route('POST /devis', function (): void {
     $resultat = ['erreurs' => $erreurs];
     if ($erreurs === [] && $bungalow !== false) {
         $tarification = new Tarification();
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
         $detail = [];
-        $totalNuits = 0;
+        $sousTotal = 0;
 
-        foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
+        foreach ($nuits as $nuit) {
             $prix = $tarification->prixNuit((int) $bungalow['prix_base'], $nuit);
             $detail[] = [$nuit, $prix];
-            $totalNuits += $prix;
+            $sousTotal += $prix;
         }
+
+        $nombreNuits = count($nuits);
+        $tauxDuree = $tarification->remiseLongueDuree($nombreNuits);
+        $tauxFidelite = $tarification->remiseFidelite(
+            $db,
+            $saisie['email'],
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $jour
+        );
+        $remise = $tarification->calculerRemise($sousTotal, $tauxDuree, $tauxFidelite);
+        $net = $sousTotal - $remise['montant'];
+        $taxe = $tarification->taxeSejour($nombreNuits, $saisie['adultes']);
+        $total = $net + $taxe;
+        $acompte = $tarification->acompte($net, $saisie['arrivee'], $jour);
+
+        $libelleRemise = $remise['pourcentage'] > 0
+            ? "{$remise['libelle']} ({$remise['pourcentage']} %)"
+            : $remise['libelle'];
 
         $resultat = [
             'erreurs' => [],
-            'lignes' => [['Total des nuits', $totalNuits]],
+            'lignes' => [
+                ['Nombre de nuits', (string) $nombreNuits],
+                ['Sous-total', $sousTotal],
+                [$libelleRemise, $remise['montant']],
+                ['Net', $net],
+                ['Taxe de séjour (sur place)', $taxe],
+                ['Total', $total],
+                ['Acompte (en ligne)', $acompte],
+            ],
             'detail' => $detail,
             'reservable' => true,
         ];
