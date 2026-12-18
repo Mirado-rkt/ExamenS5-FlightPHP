@@ -8,7 +8,7 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-|---|---|---|---|---|---|---|---|
+|0|12:46| Codex Luna 6 Medium |integration des fonction de verification dans index.php|gardee|aucune|jeu d'essaie|75eca0a|
 
 ## Bilan personnel
 
