@@ -48,4 +48,28 @@ final class Tarification
             10000
         );
     }
+
+    /**
+     * Retourne le minimum de nuits requis pour le séjour (R7).
+     * La nuit de départ est exclue, comme dans Dates::nuits().
+     */
+    public function nuitsMinimum(string $arrivee, string $depart): int
+    {
+        $hauteSaison = false;
+
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $mmjj = substr($nuit, 5);
+
+            // Période spéciale du 24 décembre au 1er janvier inclus.
+            if ($mmjj >= '12-24' || $mmjj <= '01-01') {
+                return 5;
+            }
+
+            if ($this->coefficientSaison($nuit) === 150) {
+                $hauteSaison = true;
+            }
+        }
+
+        return $hauteSaison ? 3 : 1;
+    }
 }
