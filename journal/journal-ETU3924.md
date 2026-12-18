@@ -13,7 +13,7 @@
 | 2 | 18/12/2026 12:15  |R5| tarification | 37dc58e  | jeux de donnees | aucun |
 | 3 | 18/12/2026 13:21  |R8| ajout de la logique remise de longue duree | b0a21cd  | test CLI sur Tarification::remiseLongueDuree() | aucun |
 | 4 | 18/12/2026 13:26  |R8| affichagedu remise de longue duree | 63205a1  | Tests HTTP POST /devis | aucun |
-
+| 5 | 18/12/2026 13:46  |R11| ajout de taxeSejour et de calcul taxe et total  | 37658fa  | jeux de donnees | aucun |
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
