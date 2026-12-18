@@ -14,7 +14,7 @@
 |3|18/12/2026 11:42 |R3|ajout de methode validation capacite |63aef32 |dans l'integration  |aucune|
 |4|18/12/2026 11:45 |R3|integration de la methode dans post devis  |f28cf32 |test verifier dans le formulaire  |aucune|
 |5|18/12/2026 11:52 |R4|ajout de la methode de verication 30j  |f2d86b7 |dans l'integration  |aucune|
-|6|18/12/2026 11:57 |R4|integration dans lien post /devis  | |fomulaire avec +30 j et un enfant  ||
+|6|18/12/2026 11:57 |R4|integration dans lien post /devis  |ea872fd |fomulaire avec +30 j et un enfant  ||
 
 
 ## Relectures croisées
