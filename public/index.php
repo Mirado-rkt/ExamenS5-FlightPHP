@@ -87,6 +87,12 @@ Flight::route('POST /devis', function (): void {
             $erreurs,
             $validation->validerDureeEtAdultes($saisie['adultes'], $nombreNuits)
         );
+
+        $tarification = new Tarification();
+        $minimumNuits = $tarification->nuitsMinimum($saisie['arrivee'], $saisie['depart']);
+        if ($nombreNuits < $minimumNuits) {
+            $erreurs[] = "Ce séjour doit durer au moins {$minimumNuits} nuits selon la saison.";
+        }
     }
 
     if ($erreurs === []) {
