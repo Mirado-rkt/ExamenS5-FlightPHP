@@ -120,16 +120,27 @@ Flight::route('POST /devis', function (): void {
         }
 
         $nombreNuits = count($nuits);
-        $tauxRemise = $tarification->remiseLongueDuree($nombreNuits);
-        $montantRemise = intdiv($sousTotal * $tauxRemise + 50, 100);
-        $net = $sousTotal - $montantRemise;
+        $tauxDuree = $tarification->remiseLongueDuree($nombreNuits);
+        $tauxFidelite = $tarification->remiseFidelite(
+            $db,
+            $saisie['email'],
+            $saisie['arrivee'],
+            $saisie['depart'],
+            $jour
+        );
+        $remise = $tarification->calculerRemise($sousTotal, $tauxDuree, $tauxFidelite);
+        $net = $sousTotal - $remise['montant'];
+
+        $libelleRemise = $remise['pourcentage'] > 0
+            ? "{$remise['libelle']} ({$remise['pourcentage']} %)"
+            : $remise['libelle'];
 
         $resultat = [
             'erreurs' => [],
             'lignes' => [
                 ['Nombre de nuits', (string) $nombreNuits],
                 ['Sous-total', $sousTotal],
-                ["Remise longue durée ({$tauxRemise} %)", $montantRemise],
+                [$libelleRemise, $remise['montant']],
                 ['Net', $net],
             ],
             'detail' => $detail,

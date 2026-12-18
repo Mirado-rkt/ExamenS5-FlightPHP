@@ -145,4 +145,35 @@ final class Tarification
 
         return 0;
     }
+
+    /**
+     * Applique le non-cumul des remises (R10) et calcule le montant arrondi à l'ariary le plus proche.
+     * En cas d'égalité de pourcentage, la remise de longue durée est retenue.
+     *
+     * @return array{libelle: string, pourcentage: int, montant: int}
+     */
+    public function calculerRemise(int $sousTotal, int $tauxDuree, int $tauxFidelite): array
+    {
+        if ($tauxDuree === 0 && $tauxFidelite === 0) {
+            return [
+                'libelle' => 'Aucune remise',
+                'pourcentage' => 0,
+                'montant' => 0,
+            ];
+        }
+
+        if ($tauxDuree >= $tauxFidelite) {
+            $libelle = 'Remise longue durée';
+            $pourcentage = $tauxDuree;
+        } else {
+            $libelle = 'Remise de fidélité';
+            $pourcentage = $tauxFidelite;
+        }
+
+        return [
+            'libelle' => $libelle,
+            'pourcentage' => $pourcentage,
+            'montant' => intdiv($sousTotal * $pourcentage + 50, 100),
+        ];
+    }
 }
