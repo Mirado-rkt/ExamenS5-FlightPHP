@@ -59,6 +59,7 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
+
     $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
     $requete->execute(['id' => $saisie['id_bungalow']]);
     $capacite = $requete->fetchColumn();
@@ -70,16 +71,8 @@ Flight::route('POST /devis', function (): void {
         $jour
     );
 
-    if ($erreurs === []) {
-        $db = Base::ouvrir();
-        $erreurs = array_merge(
-            $erreurs,
-            (new Disponibilite($db))->verifier(
-                $saisie['id_bungalow'],
-                $saisie['arrivee'],
-                $saisie['depart']
     if ($capacite === false) {
-        $erreurs[] = 'Le bungalow sélectionné est introuvable.';
+        $erreurs[] = 'Le bungalow s�lectionn� est introuvable.';
     } else {
         $erreurs = array_merge(
             $erreurs,
@@ -91,13 +84,6 @@ Flight::route('POST /devis', function (): void {
         );
     }
 
-    if ($erreurs !== []) {
-        page([
-            'saisie' => $saisie,
-            'jour' => $jour,
-            'resultat' => ['erreurs' => $erreurs],
-        ]);
-        return;
     $arriveeDate = Dates::lire($saisie['arrivee']);
     $departDate = Dates::lire($saisie['depart']);
     if ($arriveeDate !== null && $departDate !== null && $departDate > $arriveeDate) {
@@ -108,13 +94,23 @@ Flight::route('POST /devis', function (): void {
         );
     }
 
+    if ($erreurs === []) {
+        $erreurs = array_merge(
+            $erreurs,
+            (new Disponibilite($db))->verifier(
+                $saisie['id_bungalow'],
+                $saisie['arrivee'],
+                $saisie['depart']
+            )
+        );
+    }
+
     page([
         'saisie' => $saisie,
         'jour' => $jour,
-        'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.'],
+        'resultat' => ['erreurs' => $erreurs],
     ]);
 });
-
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
