@@ -5,37 +5,46 @@ namespace Bungalows;
 
 final class AnnulationService
 {
-    /** Retourne le taux R13 hors haute saison, selon les jours avant l'arrivée. */
-    public function tauxPenalite(int $joursAvantArrivee): int
+    /** Retourne le taux selon le délai et la saison de la nuit d'arrivée (R13/R14). */
+    public function tauxPenalite(int $joursAvantArrivee, bool $hauteSaison = false): int
     {
-        if ($joursAvantArrivee >= 14) {
+        $seuilSansPenalite = $hauteSaison ? 28 : 14;
+        $seuilTrentePourcent = $hauteSaison ? 14 : 7;
+        $seuilSoixanteDixPourcent = $hauteSaison ? 4 : 2;
+
+        if ($joursAvantArrivee >= $seuilSansPenalite) {
             return 0;
         }
 
-        if ($joursAvantArrivee >= 7) {
+        if ($joursAvantArrivee >= $seuilTrentePourcent) {
             return 30;
         }
 
-        if ($joursAvantArrivee >= 2) {
+        if ($joursAvantArrivee >= $seuilSoixanteDixPourcent) {
             return 70;
         }
 
         return 100;
     }
 
-    /** Applique les paliers R13 hors haute saison et calcule les montants dus. */
-    public function calculerSelonDelai(int $net, int $verse, int $joursAvantArrivee): array
+    /** Applique les paliers R13/R14 et calcule les montants dus. */
+    public function calculerSelonDelai(
+        int $net,
+        int $verse,
+        int $joursAvantArrivee,
+        bool $hauteSaison = false
+    ): array
     {
         return $this->calculer(
             $net,
             $verse,
-            $this->tauxPenalite($joursAvantArrivee)
+            $this->tauxPenalite($joursAvantArrivee, $hauteSaison)
         );
     }
 
     /**
      * Calcule les montants d'annulation à partir du taux déterminé par les règles
-     * de délai. La sélection des seuils (R14) reste à la charge de l'appelant.
+     * de délai et de la saison de la nuit d'arrivée.
      *
      * @return array{penalite:int, remboursement:int, reste_du:int}
      */

@@ -20,6 +20,8 @@
 |9|18/12/2026 13:08 |2|ajout des fonction minimum  (R7)|63bb9fa |apres l'integration |aucune|
 |10|18/12/2026 13:11 |2|integration de la verification dans le post (R7) |167d9a4 |dans le formulaire |aucune|
 |11|18/12/2026 13:25 |3|completion de la Penalite d'annulation (R13) |28d3cb7 |dans le formulaire |aucune|
+
+
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
