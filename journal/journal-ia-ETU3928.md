@@ -9,6 +9,8 @@
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 |0|12:46| Codex Luna 6 Medium |integration des fonction de verification dans index.php|gardee|aucune|jeu d'essaie|75eca0a|
+|1|13:15| Codex Luna 6 Low |integration des fonction de verification dans index.php|gardee|aucune|jeu d'essaie|cced03f|
+|2|13:28| Codex Luna 6 Medium |comprehension du niveau 3 et completition|gardee|aucune|jeu d'essaie|cced03f|
 
 ## Bilan personnel
 

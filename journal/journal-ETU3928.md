@@ -18,7 +18,8 @@
 |7|18/12/2026 12:37 |R6|ajout des fonction  dans tarification  |75eca0a |apres integration  |aucune|
 |8|18/12/2026 12:43 |R6|integration des fonction dans index.php  |167d9a4 |test dans le formulaire |aucune|
 |9|18/12/2026 13:08 |R7|ajout des fonction minimum  |63bb9fa |apres l'integration |aucune|
-|10|18/12/2026 13:11 |R7|integration de la verification dans le post  | |dans le formulaire |aucune|
+|10|18/12/2026 13:11 |R7|integration de la verification dans le post  |167d9a4 |dans le formulaire |aucune|
+|11|18/12/2026 13:25 |R13|completition de la Pénalité d'annulation  | |dans le formulaire |aucune|
 
 
 ## Relectures croisées
