@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\ValidationSejour;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -78,6 +79,16 @@ Flight::route('POST /devis', function (): void {
                 $saisie['enfants'],
                 (int) $capacite
             )
+        );
+    }
+
+    $arriveeDate = Dates::lire($saisie['arrivee']);
+    $departDate = Dates::lire($saisie['depart']);
+    if ($arriveeDate !== null && $departDate !== null && $departDate > $arriveeDate) {
+        $nombreNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+        $erreurs = array_merge(
+            $erreurs,
+            $validation->validerDureeEtAdultes($saisie['adultes'], $nombreNuits)
         );
     }
 
