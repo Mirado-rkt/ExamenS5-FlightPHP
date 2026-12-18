@@ -8,6 +8,7 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
+| 0 | 18/12/2026 |R2|ajout de Disponibilite.php |---|testee en CLI avec Base::enMemoire() + seed.sql| aucun |
 
 ## Relectures croisées
 
