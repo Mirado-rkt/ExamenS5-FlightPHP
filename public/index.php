@@ -109,18 +109,29 @@ Flight::route('POST /devis', function (): void {
     $resultat = ['erreurs' => $erreurs];
     if ($erreurs === [] && $bungalow !== false) {
         $tarification = new Tarification();
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
         $detail = [];
-        $totalNuits = 0;
+        $sousTotal = 0;
 
-        foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
+        foreach ($nuits as $nuit) {
             $prix = $tarification->prixNuit((int) $bungalow['prix_base'], $nuit);
             $detail[] = [$nuit, $prix];
-            $totalNuits += $prix;
+            $sousTotal += $prix;
         }
+
+        $nombreNuits = count($nuits);
+        $tauxRemise = $tarification->remiseLongueDuree($nombreNuits);
+        $montantRemise = intdiv($sousTotal * $tauxRemise + 50, 100);
+        $net = $sousTotal - $montantRemise;
 
         $resultat = [
             'erreurs' => [],
-            'lignes' => [['Total des nuits', $totalNuits]],
+            'lignes' => [
+                ['Nombre de nuits', (string) $nombreNuits],
+                ['Sous-total', $sousTotal],
+                ["Remise longue durée ({$tauxRemise} %)", $montantRemise],
+                ['Net', $net],
+            ],
             'detail' => $detail,
             'reservable' => true,
         ];
