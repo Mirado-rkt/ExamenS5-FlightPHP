@@ -185,4 +185,20 @@ final class Tarification
     {
         return min($nombreNuits, 7) * $adultes * 2000;
     }
+
+    /**
+     * Calcule l'acompte payé en ligne (R12) :
+     * - si l'arrivée est dans moins de 7 jours par rapport à $dateDuJour, le net entier est exigé
+     * - sinon 30 % du net arrondi au millier d'ariary supérieur, sans dépasser le net.
+     */
+    public function acompte(int $net, string $arrivee, string $dateDuJour): int
+    {
+        if (Dates::ecartJours($dateDuJour, $arrivee) < 7) {
+            return $net;
+        }
+
+        $acompte = intdiv(30 * $net + 99999, 100000) * 1000;
+
+        return min($net, $acompte);
+    }
 }
