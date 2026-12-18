@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|
 | 0 | 18/12/2026 11:42 |R2|ajout de Disponibilite.php | 0c80bf8 |testee en CLI avec Base::enMemoire() + seed.sql| aucun |
 | 1 | 18/12/2026 11:51 |R2| prise en compte des fermetures et branchemet de POST /devis | ea5d3fa  | aucun | aucun |
-| 2 | 18/12/2026  |R5| tarification | 37dc58e  | jeux de donnees | aucun |
+| 2 | 18/12/2026 12:15  |R5| tarification | 37dc58e  | jeux de donnees | aucun |
 
 ## Relectures croisées
 
