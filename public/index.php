@@ -130,6 +130,8 @@ Flight::route('POST /devis', function (): void {
         );
         $remise = $tarification->calculerRemise($sousTotal, $tauxDuree, $tauxFidelite);
         $net = $sousTotal - $remise['montant'];
+        $taxe = $tarification->taxeSejour($nombreNuits, $saisie['adultes']);
+        $total = $net + $taxe;
 
         $libelleRemise = $remise['pourcentage'] > 0
             ? "{$remise['libelle']} ({$remise['pourcentage']} %)"
@@ -142,6 +144,8 @@ Flight::route('POST /devis', function (): void {
                 ['Sous-total', $sousTotal],
                 [$libelleRemise, $remise['montant']],
                 ['Net', $net],
+                ['Taxe de séjour (sur place)', $taxe],
+                ['Total', $total],
             ],
             'detail' => $detail,
             'reservable' => true,

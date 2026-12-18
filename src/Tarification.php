@@ -176,4 +176,13 @@ final class Tarification
             'montant' => intdiv($sousTotal * $pourcentage + 50, 100),
         ];
     }
+
+    /**
+     * Calcule la taxe de séjour (R11) : 2 000 Ar par adulte et par nuit,
+     * plafonnée aux 7 premières nuits (enfants exonérés).
+     */
+    public function taxeSejour(int $nombreNuits, int $adultes): int
+    {
+        return min($nombreNuits, 7) * $adultes * 2000;
+    }
 }
