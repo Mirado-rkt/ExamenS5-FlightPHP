@@ -9,7 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | 18/12/2026 11:42 |R2|ajout de Disponibilite.php | 0c80bf8 |testee en CLI avec Base::enMemoire() + seed.sql| aucun |
-| 1 | 18/12/2026 |R2| prise en compte des fermetures et branchemet de POST /devis |  | aucun | aucun |
+| 1 | 18/12/2026 11:51 |R2| prise en compte des fermetures et branchemet de POST /devis | ea5d3fa  | aucun | aucun |
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
