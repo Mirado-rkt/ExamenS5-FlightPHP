@@ -45,6 +45,25 @@ final class Disponibilite
             $erreurs[] = 'Le bungalow est déjà réservé sur cette période.';
         }
 
+        $sqlFermeture = <<<'SQL'
+            SELECT COUNT(*)
+            FROM fermeture
+            WHERE id_bungalow = :id_bungalow
+              AND debut < :depart
+              AND fin > :arrivee
+        SQL;
+
+        $stmt = $this->db->prepare($sqlFermeture);
+        $stmt->execute([
+            ':id_bungalow' => $idBungalow,
+            ':arrivee' => $arrivee,
+            ':depart' => $depart,
+        ]);
+
+        if ((int) $stmt->fetchColumn() > 0) {
+            $erreurs[] = 'Le bungalow est fermé sur cette période.';
+        }
+
         return $erreurs;
     }
 }
