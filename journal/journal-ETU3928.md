@@ -21,7 +21,8 @@
 |10|18/12/2026 13:11|2|integration de la verification dans le post (R7)|167d9a4|Aucun séjour sous le minimum documenté comme testé|aucune|
 |11|18/12/2026 13:25|3|completion de la Penalite d'annulation (R13)|28d3cb7|Rakoto : 14 j (0 %, pénalité 0), 7 j (30 %, 136 800), 5 j (70 %, 319 200) ; calcul du service vérifié|aucune|
 |12|18/12/2026 13:38|3|ajout tauxPenalite() et calculerSelonDelai() (R14)|9cfb916|Haute saison : 28 j (0 %), 13 j et 4 j (70 %), 3 j (100 %) ; calculs comparés aux montants du TP|aucune|
-|13|18/12/2026 13:42|3|ajout de POST /annuler/@id (R14)||Syntaxe vérifiée avec php -l ; aucun essai HTTP ni mise à jour SQLite exécutés|aucune|
+|13|18/12/2026 13:42|3|ajout de POST /annuler/@id (R14)|02c1ca0|Syntaxe vérifiée avec php -l ; aucun essai HTTP ni mise à jour SQLite exécutés|aucune|
+|14|18/12/2026 14:15|3|ajout de POST /reserver (R15)|||aucune|
 
 
 ## Relectures croisées
