@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\AnnulationService;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
 use Bungalows\Tarification;
@@ -131,6 +132,65 @@ Flight::route('POST /devis', function (): void {
         'jour' => $jour,
         'resultat' => $resultat,
     ]);
+});
+
+Flight::route('POST /annuler/@id', function (int $id): void {
+    $db = Base::ouvrir();
+    $jour = jourDuFormulaire();
+    $stmt = $db->prepare('SELECT * FROM reservation WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    $reservation = $stmt->fetch();
+
+    if ($reservation === false) {
+        page(['jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => 'Réservation inconnue.']]);
+        return;
+    }
+
+    if ($reservation['statut'] !== 'CONFIRMEE') {
+        page(['jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => 'Cette réservation est déjà annulée.']]);
+        return;
+    }
+
+    if (Dates::lire($jour) === null) {
+        page(['jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => 'La date d’annulation est invalide.']]);
+        return;
+    }
+
+    if ($jour >= $reservation['depart']) {
+        page(['jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => 'Impossible d’annuler : le séjour est terminé.']]);
+        return;
+    }
+
+    $joursAvantArrivee = Dates::ecartJours($jour, $reservation['arrivee']);
+    $hauteSaison = (new Tarification())->coefficientSaison($reservation['arrivee']) === 150;
+    $montants = (new AnnulationService())->calculerSelonDelai(
+        (int) $reservation['net'],
+        (int) $reservation['verse'],
+        $joursAvantArrivee,
+        $hauteSaison
+    );
+
+    $update = $db->prepare(
+        "UPDATE reservation
+         SET statut = 'ANNULEE', penalite = :penalite, remboursement = :remboursement, annulee_le = :annulee_le
+         WHERE id = :id AND statut = 'CONFIRMEE'"
+    );
+    $update->execute([
+        ':penalite' => $montants['penalite'],
+        ':remboursement' => $montants['remboursement'],
+        ':annulee_le' => $jour,
+        ':id' => $id,
+    ]);
+
+    if ($update->rowCount() !== 1) {
+        page(['jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => 'La réservation a déjà été annulée.']]);
+        return;
+    }
+
+    $texte = 'Réservation annulée. Pénalité : ' . number_format($montants['penalite'], 0, ',', ' ')
+        . ' Ar ; remboursement : ' . number_format($montants['remboursement'], 0, ',', ' ')
+        . ' Ar ; reste dû : ' . number_format($montants['reste_du'], 0, ',', ' ') . ' Ar.';
+    page(['jour' => $jour, 'message' => ['type' => 'ok', 'texte' => $texte]]);
 });
 
 Flight::start();
