@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Tarification
 {
     /**
@@ -87,6 +89,58 @@ final class Tarification
 
         if ($nombreNuits >= 7) {
             return 10;
+        }
+
+        return 0;
+    }
+
+    /**
+     * Retourne le pourcentage de remise de fidélité (R9) :
+     * - 8 % à partir de 5 séjours terminés
+     * - 5 % à partir de 2 séjours terminés
+     * - 0 % si au moins une nuit du séjour est en haute saison (150 %),
+     *   ou si le client a moins de 2 séjours terminés.
+     */
+    public function remiseFidelite(
+        PDO $db,
+        string $email,
+        string $arrivee,
+        string $depart,
+        string $dateDuJour
+    ): int {
+        $emailNormalise = strtolower(trim($email));
+        if ($emailNormalise === '') {
+            return 0;
+        }
+
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            if ($this->coefficientSaison($nuit) === 150) {
+                return 0;
+            }
+        }
+
+        $sql = <<<'SQL'
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE statut = 'CONFIRMEE'
+              AND depart <= :jour
+              AND LOWER(TRIM(email)) = :email
+        SQL;
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute([
+            ':jour' => $dateDuJour,
+            ':email' => $emailNormalise,
+        ]);
+
+        $sejoursTermines = (int) $stmt->fetchColumn();
+
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+
+        if ($sejoursTermines >= 2) {
+            return 5;
         }
 
         return 0;
