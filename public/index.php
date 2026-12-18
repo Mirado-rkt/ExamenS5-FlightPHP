@@ -1,23 +1,18 @@
 <?php
 declare(strict_types=1);
 
-// Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
+// Lancer : php -S localhost:8000 -t public (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-use Bungalows\Disponibilite;
 use Bungalows\Dates;
+use Bungalows\Disponibilite;
+use Bungalows\Tarification;
 use Bungalows\ValidationSejour;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
-/**
- * Affiche la page. Variables transmises à la vue (toutes facultatives) :
- *   saisie    : tableau des champs du formulaire, pour les réafficher
- *   resultat  : ['erreurs' => [textes], 'lignes' => [[libellé, valeur], ...],
- *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
- *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
- */
+/** Affiche la page avec les données fournies et les données courantes de la base. */
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -46,7 +41,7 @@ function demande(): array
     ];
 }
 
-/** Date du jour du formulaire (simulation). Par défaut : la vraie date du jour. */
+/** Date simulée du formulaire, par défaut la date courante. */
 function jourDuFormulaire(): string
 {
     $jour = (string) (Flight::request()->data->jour ?: Flight::request()->query->jour);
@@ -60,9 +55,9 @@ Flight::route('POST /devis', function (): void {
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
 
-    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+    $requete = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = :id');
     $requete->execute(['id' => $saisie['id_bungalow']]);
-    $capacite = $requete->fetchColumn();
+    $bungalow = $requete->fetch();
 
     $validation = new ValidationSejour();
     $erreurs = $validation->validerDates(
@@ -71,15 +66,15 @@ Flight::route('POST /devis', function (): void {
         $jour
     );
 
-    if ($capacite === false) {
-        $erreurs[] = 'Le bungalow s�lectionn� est introuvable.';
+    if ($bungalow === false) {
+        $erreurs[] = 'Le bungalow sélectionné est introuvable.';
     } else {
         $erreurs = array_merge(
             $erreurs,
             $validation->validerCapacite(
                 $saisie['adultes'],
                 $saisie['enfants'],
-                (int) $capacite
+                (int) $bungalow['capacite']
             )
         );
     }
@@ -105,15 +100,31 @@ Flight::route('POST /devis', function (): void {
         );
     }
 
+    $resultat = ['erreurs' => $erreurs];
+    if ($erreurs === [] && $bungalow !== false) {
+        $tarification = new Tarification();
+        $detail = [];
+        $totalNuits = 0;
+
+        foreach (Dates::nuits($saisie['arrivee'], $saisie['depart']) as $nuit) {
+            $prix = $tarification->prixNuit((int) $bungalow['prix_base'], $nuit);
+            $detail[] = [$nuit, $prix];
+            $totalNuits += $prix;
+        }
+
+        $resultat = [
+            'erreurs' => [],
+            'lignes' => [['Total des nuits', $totalNuits]],
+            'detail' => $detail,
+            'reservable' => true,
+        ];
+    }
+
     page([
         'saisie' => $saisie,
         'jour' => $jour,
-        'resultat' => ['erreurs' => $erreurs],
+        'resultat' => $resultat,
     ]);
 });
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
