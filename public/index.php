@@ -285,7 +285,13 @@ Flight::route('POST /reserver', function (): void {
     page(['jour' => $jour, 'message' => ['type' => 'ok', 'texte' => $texte]]);
 });
 
-Flight::route('POST /annuler/@id', function (int $id): void {
+Flight::route('POST /annuler/@id', function (string $id): void {
+    if (!ctype_digit($id) || (int) $id < 1) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Identifiant de réservation invalide.']]);
+        return;
+    }
+    $id = (int) $id;
+
     $db = Base::ouvrir();
     $jour = jourDuFormulaire();
     $stmt = $db->prepare('SELECT * FROM reservation WHERE id = :id');
