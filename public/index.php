@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\Dates;
 use Bungalows\ValidationSejour;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -57,7 +58,13 @@ Flight::route('GET /', fn () => page());
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
-    $erreurs = (new ValidationSejour())->validerDates(
+    $db = Base::ouvrir();
+    $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+    $requete->execute(['id' => $saisie['id_bungalow']]);
+    $capacite = $requete->fetchColumn();
+
+    $validation = new ValidationSejour();
+    $erreurs = $validation->validerDates(
         $saisie['arrivee'],
         $saisie['depart'],
         $jour
@@ -71,6 +78,15 @@ Flight::route('POST /devis', function (): void {
                 $saisie['id_bungalow'],
                 $saisie['arrivee'],
                 $saisie['depart']
+    if ($capacite === false) {
+        $erreurs[] = 'Le bungalow sélectionné est introuvable.';
+    } else {
+        $erreurs = array_merge(
+            $erreurs,
+            $validation->validerCapacite(
+                $saisie['adultes'],
+                $saisie['enfants'],
+                (int) $capacite
             )
         );
     }
@@ -82,6 +98,14 @@ Flight::route('POST /devis', function (): void {
             'resultat' => ['erreurs' => $erreurs],
         ]);
         return;
+    $arriveeDate = Dates::lire($saisie['arrivee']);
+    $departDate = Dates::lire($saisie['depart']);
+    if ($arriveeDate !== null && $departDate !== null && $departDate > $arriveeDate) {
+        $nombreNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+        $erreurs = array_merge(
+            $erreurs,
+            $validation->validerDureeEtAdultes($saisie['adultes'], $nombreNuits)
+        );
     }
 
     page([

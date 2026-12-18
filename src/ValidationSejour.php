@@ -4,6 +4,40 @@ namespace Bungalows;
 
 final class ValidationSejour
 {
+    /**
+     * Vérifie que le nombre de voyageurs ne dépasse pas la capacité du bungalow.
+     * Retourne une liste vide si la capacité est respectée.
+     */
+    public function validerCapacite(int $adultes, int $enfants, int $capacite): array
+    {
+        $erreurs = [];
+
+        if ($adultes + $enfants > $capacite) {
+            $erreurs[] = "Le nombre de voyageurs dépasse la capacité du bungalow ({$capacite} places).";
+        }
+
+        return $erreurs;
+    }
+
+    /**
+     * Vérifie la durée maximale du séjour et la présence d'au moins un adulte.
+     * Retourne une liste vide si les deux règles sont respectées.
+     */
+    public function validerDureeEtAdultes(int $adultes, int $nombreNuits): array
+    {
+        $erreurs = [];
+
+        if ($nombreNuits > 30) {
+            $erreurs[] = 'Un séjour ne peut pas dépasser 30 nuits.';
+        }
+
+        if ($adultes < 1) {
+            $erreurs[] = 'Le séjour doit comprendre au moins un adulte.';
+        }
+
+        return $erreurs;
+    }
+
     public function validerDates(
         string $arrivee,
         string $depart,
